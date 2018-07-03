@@ -1,0 +1,74 @@
+# API Request
+API controller is a powerful extension in laravel controller. It allows client to request all CRUD operations in database. All api function uses *POST* method.
+
+## Uniform Request Response Format
+The API will always respond in *JSON format*. It has the following structure
+
+key|default|description|
+---|---
+data|null|The result if the request is successful
+error|[ ]| List of errors in the request
+total_entries|0|Number of entries assuming there is no result limit in database query. This is used in pagination
+
+
+In this documentation, where are going to use Route and Route Stops as an example. Route is a complete trip from starting point to the destination. Route Stops is where the bus stops.
+
+** Route Table **
+
+id|description|estimated_travel_duration *(minutes)*
+---|---|---
+1|Ayala to Tuburan| 120
+2|Talamban to Danao | 60
+3|Cebu City to Naga | 90
+
+**Route Stop Table**
+
+id|route_id|location|distance *(from previous stop, km)*
+---|---|---
+1|1|Balamban|20
+2|1|Asturias|5
+3|1|Tuburan|10
+
+
+## Requests
+### Create
+{api_table}/create
+
+To create and entry in database table, just send the parameter with its corresponding column names
+e.g.
+``` javascript
+let parameter = {
+  description: 'Ayala',
+  estimated_travel_duration: 120
+}
+sendRequest('bus_trip/create', parameter)
+```
+#### Creating with children
+When creating an entry with children, you only have to add another index in the request parameter
+``` javascript
+let parameter = {
+  description: 'Ayala',
+  estimated_travel_duration: 120,
+  route_stops: [
+    {
+      location: balamban,
+      distance: 20
+    },
+    {
+      location: Asturias,
+      distance: 5
+    },
+
+  ]
+}
+sendRequest('bus_trip/create', parameter)
+```
+
+### Retrieve
+#### Retrieving with condition
+#### Retrieving with foreign table
+
+### Update
+#### Updating with children
+
+### Delete

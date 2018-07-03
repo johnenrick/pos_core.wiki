@@ -11,5 +11,5 @@
 * **[Components](https://github.com/johnenrick/pos_core/wiki/Components)**
 
 **API**
-* **[API Controller](https://github.com/johnenrick/pos_core/wiki/API-Controller)**
+* **[API Request](https://github.com/johnenrick/pos_core/wiki/API-Request)**
 * **[Bus API](https://github.com/johnenrick/pos_core/wiki/Bus-API)**

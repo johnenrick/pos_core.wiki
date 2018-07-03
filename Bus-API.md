@@ -10,7 +10,7 @@ The system uses [Token Based Authentication](https://www.google.com.ph/search?q=
 ### Log In
 Request an Token from the server. It will respond a token which will be use in every request. The token has only 2hours to *live*. Which means it must be refreshed at least 5 minutes before it expires.
 
-**Request Link**: authenticate
+**Request Link**: authentication/create
 
 **Request Parameter**
  - username
@@ -21,12 +21,12 @@ Request an Token from the server. It will respond a token which will be use in e
 Result|Type|Description|Remarks
 ---|---|---|---
 Success|String|Token|
-Fail| Request Error| Authentication Fail|
+Fail| Request Error| Invalid Credentials|401
 
 ### Refreshing Token
 Refresh the token to keep the user logged in
 
-**Request Link**: authenticate/refresh
+**Request Link**: authentication/refresh
 
 **Request Parameter**
  none
@@ -41,7 +41,7 @@ Fail| Request Error| Authentication Fail|
 ### Log Out
 Kill the token or invalidate the token
 
-**Request Link**: authenticate/invalidate
+**Request Link**: authentication/destroy
 
 **Request Parameter**
  none
@@ -53,18 +53,33 @@ Result|Type|Description|Remarks
 Success|Boolean| True or False| It doesnt matter. It will be invalidated
 Fail| Request Error| Authentication Fail|
 
+### Get User Information
+Get information of users
+
+**Request Link**: authentication/user
+
+**Request Parameter**
+ none
+
+**Response**
+
+Result|Type|Description|Remarks
+---|---|---|---
+Success|Boolean| Object| An object containing the basic information of the current user logged in
+Fail| Request Error| Authentication Fail|
+
+
 ## Bus Trip
 ### Retrieving Bus Trip
 Retrieve the list of bus trips
 
-**Request Link**: authenticate/invalidate
+**Request Link**: bus_trip/rerieve
 
 **Request Parameter**
 
  Column|Type|Remarks
  ---|---|---
 ID|Number|ID of the Bus Trip
-condition| [API Condition]()
 
 **Response**
 

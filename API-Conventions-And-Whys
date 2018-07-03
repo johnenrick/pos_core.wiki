@@ -1,0 +1,22 @@
+# Conventions in APIs and Why
+This document contains the reason why the API uses different convention compared to regular application
+
+## Objective of the Common API
+
+1. Code less, achieve more
+2. Open for different use cases (General)
+3. Reusable
+4. Incremental improvement
+
+## Use of POST method in creating, retrieving, and deleting records
+Most developer follow the convention that PUT is used when creating a data, POST is used when updating data, GET is used when retrieving data, and DELETE when deleting data. Just by simply reading a simple [article](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods), one can say that these methods has no difference except for convention purpose. **Unfortunately its NOT** there is a difference in result, performance, and security. For example, when making a POST for updating, the request does not only make changes on database but also it retrieve information such as date and time or IDs.
+
+Base on [RFC](https://tools.ietf.org/html/rfc7231#section-4), the POST method is the only method that can perform the function of other request methods because it is describing on process not on dealing with the databse. Below are the list of reason why use POST compared to other request methods.
+
+Comparison|POST|GET|PUT|DELETE
+---|---|---|---|---
+
+
+sources:
+  - [GET vs POST HTTP](https://www.diffen.com/difference/GET-vs-POST-HTTP-Requests)
+  - [RFC Convention](https://tools.ietf.org/html/rfc7231#section-4)
